@@ -9,6 +9,12 @@ import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/config/site';
 import { getDirectionsUrl } from '@/lib/maps';
 
+interface Props {
+  /** Hide the "Contact us" button, e.g. on the Contact page itself. */
+  showContactLink?: boolean | undefined;
+}
+
+const { showContactLink = true } = Astro.props;
 const { address, contact, geo } = site;
 ---
 
@@ -40,9 +46,11 @@ const { address, contact, geo } = site;
       <Button href={getDirectionsUrl(geo)} variant="secondary" size="sm">
         Get directions
       </Button>
-      <Button href="/contact" variant="secondary" size="sm">
-        Contact us
-      </Button>
+      {showContactLink && (
+        <Button href="/contact" variant="secondary" size="sm">
+          Contact us
+        </Button>
+      )}
     </div>
   </div>
 </div>

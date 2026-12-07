@@ -1,0 +1,72 @@
+---
+/**
+ * A labelled text-style input or textarea, with an optional hint and a slot
+ * for validation errors (filled in by src/scripts/forms.ts).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type InputType = 'text' | 'email' | 'tel' | 'date' | 'number';
+
+interface Props {
+  /** Keeps ids unique when a page has several forms, e.g. "booking". */
+  idPrefix: string;
+  name: string;
+  label: string;
+  type?: InputType | 'textarea' | undefined;
+  required?: boolean | undefined;
+  hint?: string | undefined;
+  autocomplete?: HTMLAttributes<'input'>['autocomplete'] | undefined;
+  /** Extra attributes for the input, e.g. { maxlength: 2000, rows: 6 } */
+  inputAttrs?: Record<string, string | number> | undefined;
+  /** Used in error messages, e.g. "Please enter your email address". */
+  errorName?: string | undefined;
+}
+
+const {
+  idPrefix,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  hint,
+  autocomplete,
+  inputAttrs = {},
+  errorName,
+} = Astro.props;
+
+const id = `${idPrefix}-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+const shared = {
+  id,
+  name,
+  required,
+  autocomplete,
+  'aria-describedby': describedBy,
+  'data-error-name': errorName ?? label.toLowerCase(),
+  ...inputAttrs,
+};
+---
+
+<div class="field">
+  <label class="field__label" for={id}>
+    {label}
+    {required ? (
+      <span class="field__required">(required)</span>
+    ) : (
+      <span class="field__optional">(optional)</span>
+    )}
+  </label>
+  {hint && (
+    <p class="field__hint" id={hintId}>
+      {hint}
+    </p>
+  )}
+  {type === 'textarea' ? (
+    <textarea class="field__control" {...shared} />
+  ) : (
+    <input class="field__control" type={type} {...shared} />
+  )}
+  <p class="field__error" id={errorId} data-field-error hidden></p>
+</div>

@@ -1,0 +1,44 @@
+---
+/**
+ * Shown after a form is submitted without JavaScript (Netlify redirects here).
+ * With JavaScript, visitors see a success message on the form itself instead.
+ */
+import Button from '@/components/ui/Button.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Thank you"
+  description="Your message has been sent to The Copper Kettle."
+  noindex
+  eyebrow="Message sent"
+  intro="Thanks for getting in touch. We'll reply within one working day."
+>
+  <section class="section">
+    <div class="container container--narrow thanks">
+      <p>
+        If your enquiry is about a booking for today, please give us a call so we can help straight
+        away.
+      </p>
+      <div class="thanks__actions">
+        <Button href="/">Back to the home page</Button>
+        <Button href="/menu" variant="secondary">
+          Browse the menu
+        </Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .thanks {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .thanks__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+</style>

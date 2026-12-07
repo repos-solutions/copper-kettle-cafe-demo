@@ -1,0 +1,70 @@
+---
+/**
+ * A labelled <select>. Options are { value, label } pairs; use value "" for a
+ * placeholder like "Choose a time".
+ */
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  /** Keeps ids unique when a page has several forms, e.g. "booking". */
+  idPrefix: string;
+  name: string;
+  label: string;
+  options: readonly SelectOption[];
+  required?: boolean | undefined;
+  hint?: string | undefined;
+  errorName?: string | undefined;
+  /** Value selected initially. */
+  value?: string | undefined;
+}
+
+const {
+  idPrefix,
+  name,
+  label,
+  options,
+  required = false,
+  hint,
+  errorName,
+  value = '',
+} = Astro.props;
+
+const id = `${idPrefix}-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+---
+
+<div class="field">
+  <label class="field__label" for={id}>
+    {label}
+    {required ? (
+      <span class="field__required">(required)</span>
+    ) : (
+      <span class="field__optional">(optional)</span>
+    )}
+  </label>
+  {hint && (
+    <p class="field__hint" id={hintId}>
+      {hint}
+    </p>
+  )}
+  <select
+    class="field__control"
+    id={id}
+    name={name}
+    required={required}
+    aria-describedby={describedBy}
+    data-error-name={errorName ?? label.toLowerCase()}
+  >
+    {options.map((option) => (
+      <option value={option.value} selected={option.value === value}>
+        {option.label}
+      </option>
+    ))}
+  </select>
+  <p class="field__error" id={errorId} data-field-error hidden></p>
+</div>

@@ -34,6 +34,9 @@
   --color-on-accent: var(--cream-50);
   --color-decor: var(--copper-500);
   --color-focus: var(--copper-700);
+  --color-input-border: #8c7a6e; /* 3.8:1 on cream: meets the 3:1 minimum for form controls */
+  --color-error: #a3261b; /* 6.9:1 on cream */
+  --color-success: #2f6b3f; /* 5.9:1 on cream */
 
   /* Inverse (dark) areas such as the footer */
   --color-inverse-bg: var(--espresso-900);

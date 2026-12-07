@@ -1,0 +1,69 @@
+/* Shared styles for form fields (FormField.astro, SelectField.astro). */
+
+.field {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__required,
+.field__optional {
+  margin-inline-start: 0.35em;
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.field__hint {
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
+.field__control {
+  width: 100%;
+  padding: 0.65em 0.85em;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-s);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+textarea.field__control {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field__control:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--color-focus);
+}
+
+.field__control[aria-invalid='true'] {
+  border: 2px solid var(--color-error);
+}
+
+.field__error {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* Two fields side by side on wider screens */
+.field-row {
+  display: grid;
+  gap: var(--space-m);
+}
+
+@media (min-width: 36em) {
+  .field-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-note {
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}

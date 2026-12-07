@@ -29,9 +29,12 @@ export const site: SiteConfig = {
     country: 'United Kingdom',
     countryCode: 'GB',
   },
+  // The pin is on the public Hafod-Morfa Copperworks heritage site (the chimney
+  // west of the Vivian engine house, a listed landmark), not on a real home or
+  // business. Source: Cadw listing via britishlistedbuildings.co.uk.
   geo: {
-    latitude: 51.6405,
-    longitude: -3.9415,
+    latitude: 51.6377,
+    longitude: -3.9355,
   },
   contact: {
     phone: { display: '01632 960482', href: 'tel:+441632960482' },
@@ -62,6 +65,12 @@ export const site: SiteConfig = {
     { label: 'Instagram', href: 'https://www.instagram.com/' },
     { label: 'Facebook', href: 'https://www.facebook.com/' },
   ],
+
+  // Notification emails for form submissions are set in the Netlify dashboard
+  // (Forms > Submission notifications), so no email address is stored here.
+  forms: {
+    successPath: '/thank-you',
+  },
 
   footerNote:
     'The Copper Kettle is a fictional café. This website is a design and development demo.',

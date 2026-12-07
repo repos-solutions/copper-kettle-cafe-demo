@@ -1,0 +1,151 @@
+---
+/**
+ * Table booking *enquiry* (not a live booking system). Times are limited to
+ * opening hours by src/scripts/booking.ts.
+ */
+import Form from '@/components/forms/Form.astro';
+import FormField from '@/components/forms/FormField.astro';
+import SelectField, { type SelectOption } from '@/components/forms/SelectField.astro';
+import { site } from '@/config/site';
+import { formatTime, isClosed } from '@/lib/hours';
+import type { Time } from '@/types/business';
+
+const SLOT_MINUTES = 30;
+const LAST_BOOKING_BEFORE_CLOSE_MINUTES = 60;
+const MAX_PARTY_SIZE = 10;
+
+const toMinutes = (time: Time): number => {
+  const [hours = '0', minutes = '0'] = time.split(':');
+  return Number(hours) * 60 + Number(minutes);
+};
+const toTime = (total: number): Time =>
+  `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}` as Time;
+
+// Every slot from the earliest opening to the latest "last booking" time.
+const openPeriods = site.openingHours.filter((entry) => !isClosed(entry));
+const earliest = Math.min(
+  ...openPeriods.map((p) => ('opens' in p ? toMinutes(p.opens) : Infinity)),
+);
+const latest = Math.max(
+  ...openPeriods.map((p) =>
+    'closes' in p ? toMinutes(p.closes) - LAST_BOOKING_BEFORE_CLOSE_MINUTES : -Infinity,
+  ),
+);
+
+const timeOptions: SelectOption[] = [{ value: '', label: 'Choose a time' }];
+for (let minutes = earliest; minutes <= latest; minutes += SLOT_MINUTES) {
+  const time = toTime(minutes);
+  timeOptions.push({ value: time, label: formatTime(time) });
+}
+
+const partyOptions: SelectOption[] = [
+  { value: '', label: 'Choose' },
+  ...Array.from({ length: MAX_PARTY_SIZE }, (_, i) => ({
+    value: String(i + 1),
+    label: i === 0 ? '1 person' : `${i + 1} people`,
+  })),
+  { value: `${MAX_PARTY_SIZE + 1}+`, label: `${MAX_PARTY_SIZE + 1} or more` },
+];
+
+const occasionOptions: SelectOption[] = [
+  { value: '', label: 'No special occasion' },
+  { value: 'Birthday', label: 'Birthday' },
+  { value: 'Anniversary', label: 'Anniversary' },
+  { value: 'Business meeting', label: 'Business meeting' },
+  { value: 'Other', label: 'Something else (tell us below)' },
+];
+---
+
+<div data-booking data-opening-hours={JSON.stringify(site.openingHours)}>
+  <Form
+    name="booking"
+    label="Table booking enquiry"
+    subject={`${site.name} website: new booking enquiry`}
+    submitLabel="Send booking enquiry"
+    successMessage="Thanks! We've received your booking enquiry and will confirm by email or phone within one working day."
+  >
+    <div class="field-row">
+      <FormField
+        idPrefix="booking"
+        name="name"
+        label="Your name"
+        required
+        autocomplete="name"
+        errorName="your name"
+      />
+      <FormField
+        idPrefix="booking"
+        name="phone"
+        label="Phone number"
+        type="tel"
+        required
+        autocomplete="tel"
+        errorName="a phone number"
+        hint="In case we need to reach you on the day."
+      />
+    </div>
+    <FormField
+      idPrefix="booking"
+      name="email"
+      label="Email address"
+      type="email"
+      required
+      autocomplete="email"
+      errorName="your email address"
+    />
+    <div class="field-row">
+      <FormField
+        idPrefix="booking"
+        name="date"
+        label="Date"
+        type="date"
+        required
+        errorName="a date"
+      />
+      <SelectField
+        idPrefix="booking"
+        name="time"
+        label="Time"
+        options={timeOptions}
+        required
+        errorName="a time"
+        hint="Last table one hour before closing."
+      />
+    </div>
+    <div class="field-row">
+      <SelectField
+        idPrefix="booking"
+        name="guests"
+        label="Number of guests"
+        options={partyOptions}
+        required
+        errorName="the number of guests"
+      />
+      <SelectField idPrefix="booking" name="occasion" label="Occasion" options={occasionOptions} />
+    </div>
+    <FormField
+      idPrefix="booking"
+      name="notes"
+      label="Anything we should know?"
+      type="textarea"
+      hint="Dietary needs, high chairs, wheelchair access, dogs…"
+      inputAttrs={{ maxlength: 1000, rows: 4 }}
+    />
+    <p slot="footer" class="form-note">
+      This is a booking enquiry, not a confirmed booking: we'll confirm by email or phone. We'll
+      only use your details to manage your booking.
+    </p>
+  </Form>
+</div>
+
+<script>
+  import { initBookingForm } from '@/scripts/booking';
+
+  for (const wrapper of document.querySelectorAll<HTMLElement>('[data-booking]')) {
+    const form = wrapper.querySelector<HTMLFormElement>('form');
+    if (form) {
+      form.dataset['openingHours'] = wrapper.dataset['openingHours'] ?? '';
+      initBookingForm(form);
+    }
+  }
+</script>

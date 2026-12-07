@@ -1,16 +1,51 @@
 ---
+import MapEmbed from '@/components/blocks/MapEmbed.astro';
+import VisitUs from '@/components/blocks/VisitUs.astro';
+import BookingForm from '@/components/forms/BookingForm.astro';
+import ContactForm from '@/components/forms/ContactForm.astro';
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/config/site';
 import PageLayout from '@/layouts/PageLayout.astro';
 ---
 
 <PageLayout
   title="Contact"
-  description="Find The Copper Kettle in Swansea, see our opening hours, send us a message or make a table booking enquiry."
+  description="Find The Copper Kettle in Landore, Swansea. See our opening hours, send us a message or make a table booking enquiry."
   eyebrow="Get in touch"
   intro="Questions, feedback or a table for a special occasion: we'd love to hear from you."
 >
-  <section class="section">
-    <div class="container container--narrow flow">
-      <p>This page is under construction and will be completed in Phase 6.</p>
+  <Section heading="Find us" eyebrow="Visit" id="find-us">
+    <div class="find-us">
+      <VisitUs showContactLink={false} />
+      <MapEmbed location={site.geo} title={`Map showing the location of ${site.name}`} />
     </div>
-  </section>
+  </Section>
+
+  <Section
+    tone="surface"
+    width="narrow"
+    eyebrow="Book a table"
+    heading="Booking enquiry"
+    intro="Tell us when you'd like to visit and we'll confirm your table by email or phone, usually the same day. For today, it's quickest to call us."
+    id="booking"
+  >
+    <BookingForm />
+  </Section>
+
+  <Section
+    width="narrow"
+    eyebrow="Say hello"
+    heading="Send us a message"
+    intro="For general questions, feedback or private hire. We reply within one working day."
+    id="message"
+  >
+    <ContactForm />
+  </Section>
 </PageLayout>
+
+<style>
+  .find-us {
+    display: grid;
+    gap: var(--space-m);
+  }
+</style>

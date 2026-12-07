@@ -82,6 +82,11 @@ export interface SiteConfig {
   /** Highlighted call-to-action shown in the header. */
   cta: NavItem;
   social: readonly SocialLink[];
+  /** Form settings shared by every form on the site. */
+  forms: {
+    /** Page shown after a form is submitted without JavaScript. */
+    successPath: string;
+  };
   /** Optional note shown in the footer, e.g. that the business is fictional. */
   footerNote?: string;
 }

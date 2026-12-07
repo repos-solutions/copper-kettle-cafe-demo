@@ -1,0 +1,118 @@
+---
+/**
+ * A Google Map that only loads when the visitor asks for it.
+ * Google Maps sets cookies and sends visitors' data to Google, so under UK
+ * GDPR/PECR we show a placeholder first and load the map on a click.
+ * Without JavaScript, the placeholder offers a link to Google Maps instead.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { getMapEmbedUrl, getMapUrl } from '@/lib/maps';
+import type { GeoLocation } from '@/types/business';
+
+interface Props {
+  location: GeoLocation;
+  /** Describes the map for screen readers, e.g. "Map showing The Copper Kettle". */
+  title: string;
+}
+
+const { location, title } = Astro.props;
+---
+
+<div class="map" data-map data-src={getMapEmbedUrl(location)} data-title={title}>
+  <div class="map__placeholder" data-map-placeholder>
+    <Icon name="map-pin" size={40} />
+    <p class="map__text">
+      The map is provided by Google, which may set cookies and collect data about your visit.
+    </p>
+    <div class="map__actions">
+      <button class="map__load" type="button" data-map-load>
+        Load the map
+      </button>
+      <a href={getMapUrl(location)} rel="noopener">
+        Open in Google Maps
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const map of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    const button = map.querySelector<HTMLButtonElement>('[data-map-load]');
+    button?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = map.dataset['src'] ?? '';
+      iframe.title = map.dataset['title'] ?? 'Map';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.className = 'map__frame';
+      map.replaceChildren(iframe);
+      iframe.focus();
+    });
+  }
+</script>
+
+<style>
+  .map {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    min-height: 18rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+  }
+
+  .map__placeholder {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-s);
+    height: 100%;
+    padding: var(--space-l);
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  .map__placeholder :global(.icon) {
+    color: var(--color-decor);
+  }
+
+  .map__text {
+    max-width: 36ch;
+  }
+
+  .map__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-s);
+  }
+
+  /* The button needs JavaScript, so it's hidden without it */
+  .map__load {
+    display: none;
+    padding: 0.6em 1.3em;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :global(.js) .map__load {
+    display: inline-block;
+  }
+
+  .map__load:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .map :global(.map__frame) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

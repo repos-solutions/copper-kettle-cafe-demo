@@ -1,0 +1,66 @@
+---
+import Form from '@/components/forms/Form.astro';
+import FormField from '@/components/forms/FormField.astro';
+import SelectField from '@/components/forms/SelectField.astro';
+import { site } from '@/config/site';
+
+const topics = [
+  { value: '', label: 'Choose a topic' },
+  { value: 'General enquiry', label: 'General enquiry' },
+  { value: 'Feedback', label: 'Feedback' },
+  { value: 'Private hire or events', label: 'Private hire or events' },
+  { value: 'Something else', label: 'Something else' },
+];
+---
+
+<Form
+  name="contact"
+  label="Send us a message"
+  subject={`${site.name} website: new message`}
+  submitLabel="Send message"
+  successMessage="Thanks for your message! We'll get back to you within one working day."
+>
+  <div class="field-row">
+    <FormField
+      idPrefix="contact"
+      name="name"
+      label="Your name"
+      required
+      autocomplete="name"
+      errorName="your name"
+    />
+    <FormField
+      idPrefix="contact"
+      name="email"
+      label="Email address"
+      type="email"
+      required
+      autocomplete="email"
+      errorName="your email address"
+    />
+  </div>
+  <div class="field-row">
+    <FormField idPrefix="contact" name="phone" label="Phone number" type="tel" autocomplete="tel" />
+    <SelectField
+      idPrefix="contact"
+      name="topic"
+      label="Topic"
+      options={topics}
+      required
+      errorName="a topic"
+    />
+  </div>
+  <FormField
+    idPrefix="contact"
+    name="message"
+    label="Message"
+    type="textarea"
+    required
+    errorName="your message"
+    inputAttrs={{ maxlength: 2000, rows: 6 }}
+  />
+  <p slot="footer" class="form-note">
+    We'll only use your details to reply to your message. We never share them or add you to a
+    mailing list.
+  </p>
+</Form>
