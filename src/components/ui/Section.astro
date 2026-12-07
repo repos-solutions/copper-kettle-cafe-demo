@@ -1,0 +1,105 @@
+---
+/**
+ * A page section with consistent spacing, background and an optional header
+ * (eyebrow, heading, intro and a "see more" link).
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { slugify } from '@/lib/text';
+import type { NavItem } from '@/types/business';
+
+interface Props {
+  heading?: string | undefined;
+  eyebrow?: string | undefined;
+  intro?: string | undefined;
+  /** Link shown beside the heading, e.g. "See the full menu". */
+  link?: NavItem | undefined;
+  tone?: 'default' | 'surface' | 'inverse' | undefined;
+  width?: 'default' | 'narrow' | undefined;
+  /** Defaults to a slug of the heading. */
+  id?: string | undefined;
+  class?: string | undefined;
+}
+
+const {
+  heading,
+  eyebrow,
+  intro,
+  link,
+  tone = 'default',
+  width = 'default',
+  id,
+  class: className,
+} = Astro.props;
+
+const sectionId = id ?? (heading ? slugify(heading) : undefined);
+const headingId = sectionId ? `${sectionId}-heading` : undefined;
+---
+
+<section
+  id={sectionId}
+  class:list={['section', `section--${tone}`, className]}
+  aria-labelledby={heading ? headingId : undefined}
+>
+  <div class:list={['container', { 'container--narrow': width === 'narrow' }]}>
+    {heading && (
+      <div class="section__header">
+        <div class="section__titles">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h2 id={headingId}>{heading}</h2>
+          {intro && <p class="section__intro">{intro}</p>}
+        </div>
+        {link && (
+          <a class="section__link" href={link.href}>
+            {link.label}
+            <Icon name="arrow-right" size={18} />
+          </a>
+        )}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section--surface {
+    background-color: var(--color-surface);
+  }
+
+  .section--inverse {
+    background-color: var(--color-inverse-bg);
+    color: var(--color-inverse-text);
+    --color-heading: var(--color-inverse-text);
+    --color-text-muted: var(--color-inverse-muted);
+    --color-link: var(--color-inverse-link);
+    --color-link-hover: var(--color-inverse-text);
+    --color-accent: var(--color-inverse-link);
+    --color-focus: var(--color-inverse-focus);
+  }
+
+  .section__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    margin-block-end: var(--space-l);
+  }
+
+  .section__titles {
+    display: grid;
+    gap: var(--space-2xs);
+    max-width: 40rem;
+  }
+
+  .section__intro {
+    font-size: var(--step-1);
+    color: var(--color-text-muted);
+  }
+
+  .section__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    font-weight: 600;
+  }
+</style>

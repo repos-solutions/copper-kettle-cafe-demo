@@ -1,54 +1,105 @@
 ---
+import CallToAction from '@/components/blocks/CallToAction.astro';
+import FeatureGrid, { type Feature } from '@/components/blocks/FeatureGrid.astro';
+import GalleryPreview from '@/components/blocks/GalleryPreview.astro';
+import Hero from '@/components/blocks/Hero.astro';
+import MenuHighlights from '@/components/blocks/MenuHighlights.astro';
+import Testimonials from '@/components/blocks/Testimonials.astro';
+import VisitUs from '@/components/blocks/VisitUs.astro';
 import Button from '@/components/ui/Button.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
 import { site } from '@/config/site';
+import { getFeaturedMenuItems, getGalleryImages, getTestimonials } from '@/lib/content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const [menuHighlights, featuredImages, testimonials] = await Promise.all([
+  getFeaturedMenuItems(4),
+  getGalleryImages({ featuredOnly: true }),
+  getTestimonials({ featuredOnly: true, limit: 3 }),
+]);
+
+// The first featured photo (the café interior) is the hero image;
+// the next four make up the gallery preview.
+const [heroEntry, ...otherImages] = featuredImages;
+const heroImage = heroEntry?.data;
+const galleryImages = otherImages.slice(0, 4);
+
+const features: Feature[] = [
+  {
+    icon: 'coffee',
+    title: 'Coffee roasted in Wales',
+    text: 'A seasonal house blend roasted for us in Wales, made by baristas who care about every cup.',
+  },
+  {
+    icon: 'sun',
+    title: 'Baked every morning',
+    text: 'Welsh cakes, bara brith and cinnamon buns come out of our kitchen before the doors open.',
+  },
+  {
+    icon: 'leaf',
+    title: 'Local and seasonal',
+    text: 'Cockles and laverbread from Penclawdd, cheese from Caerphilly and veg from Gower growers.',
+  },
+];
 ---
 
 <BaseLayout>
-  <section class="hero section">
-    <div class="container flow">
-      <p class="eyebrow">{site.tagline}</p>
-      <h1>Good coffee, proper food and a warm welcome</h1>
-      <p class="lede">
-        Speciality coffee roasted in Wales, seasonal brunch and cakes baked every morning, a short
-        walk from the old copperworks that gave Swansea its nickname.
-      </p>
-      <div class="hero__actions">
-        <Button href="/menu" size="lg">
-          See our menu
-        </Button>
-        <Button href={site.cta.href} variant="secondary" size="lg">
-          {site.cta.label}
-        </Button>
-      </div>
-    </div>
-  </section>
+  <Hero
+    eyebrow={site.tagline}
+    title="Good coffee, proper food and a warm welcome"
+    lede="Speciality coffee, seasonal brunch and cakes baked every morning, a short walk from the old copperworks that gave Swansea its nickname."
+    image={heroImage ? { src: heroImage.image, alt: heroImage.alt } : undefined}
+  >
+    <Fragment slot="actions">
+      <Button href="/menu" size="lg">
+        See our menu
+      </Button>
+      <Button href={site.cta.href} variant="secondary" size="lg">
+        {site.cta.label}
+      </Button>
+    </Fragment>
+  </Hero>
 
-  <section class="section section--surface">
-    <div class="container container--narrow flow">
-      <h2>More coming soon</h2>
-      <p>
-        This is a temporary home page. The full version, with menu highlights, opening hours and
-        testimonials, arrives in Phase 3.
-      </p>
-    </div>
-  </section>
+  <Section
+    tone="surface"
+    eyebrow="Why The Copper Kettle"
+    heading="Small café, big on flavour"
+    id="why-us"
+  >
+    <FeatureGrid features={features} />
+  </Section>
+
+  <Section
+    eyebrow="Menu highlights"
+    heading="Local favourites"
+    intro="A taste of what's cooking. Breakfast is served until 11:30am, lunch from 12."
+    link={{ label: 'See the full menu', href: '/menu' }}
+  >
+    <MenuHighlights items={menuHighlights} />
+  </Section>
+
+  <Section tone="surface" eyebrow="Kind words" heading="What our customers say" id="testimonials">
+    <Testimonials
+      testimonials={testimonials}
+      note="Sample reviews: The Copper Kettle is a fictional café."
+    />
+  </Section>
+
+  <Section
+    eyebrow="Gallery"
+    heading="A look inside"
+    link={{ label: 'View the gallery', href: '/gallery' }}
+  >
+    <GalleryPreview images={galleryImages} />
+  </Section>
+
+  <Section tone="surface" eyebrow="Visit us" heading="Opening hours and location" id="visit">
+    <VisitUs />
+  </Section>
+
+  <CallToAction
+    heading="Planning a get-together?"
+    text="Birthdays, catch-ups or a quiet brunch for two: send us a booking enquiry and we'll save you a table."
+    action={site.cta}
+  />
 </BaseLayout>
-
-<style>
-  .hero {
-    padding-block: var(--space-section);
-    --flow-space: var(--space-m);
-  }
-
-  .hero h1 {
-    max-width: 18ch;
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s);
-    padding-block-start: var(--space-2xs);
-  }
-</style>

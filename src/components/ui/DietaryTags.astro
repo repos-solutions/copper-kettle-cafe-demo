@@ -1,0 +1,43 @@
+---
+import { getDietaryInfo } from '@/lib/dietary';
+import type { DietaryCode } from '@/schemas/menu';
+
+interface Props {
+  codes: readonly DietaryCode[];
+}
+
+const { codes } = Astro.props;
+---
+
+{codes.length > 0 && (
+  <ul class="dietary" role="list">
+    {codes.map((code) => {
+      const info = getDietaryInfo(code);
+      return (
+        <li class="dietary__tag" title={info.label}>
+          <span aria-hidden="true">{info.abbr}</span>
+          <span class="visually-hidden">{info.label}</span>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+<style>
+  .dietary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+  }
+
+  .dietary__tag {
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    color: var(--color-accent);
+  }
+</style>

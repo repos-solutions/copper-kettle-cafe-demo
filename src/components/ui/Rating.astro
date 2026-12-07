@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** Whole stars, 1–5. */
+  value: number;
+  max?: number | undefined;
+}
+
+const { value, max = 5 } = Astro.props;
+const stars = Array.from({ length: max }, (_, i) => i < value);
+const starPath = 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z';
+---
+
+<p class="rating">
+  <span class="visually-hidden">
+    Rated {value} out of {max}
+  </span>
+  {stars.map((filled) => (
+    <svg
+      class:list={['rating__star', { 'rating__star--filled': filled }]}
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={starPath} />
+    </svg>
+  ))}
+</p>
+
+<style>
+  .rating {
+    display: flex;
+    gap: 0.1rem;
+  }
+
+  .rating__star {
+    fill: none;
+    stroke: var(--color-decor);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .rating__star--filled {
+    fill: var(--color-decor);
+  }
+</style>

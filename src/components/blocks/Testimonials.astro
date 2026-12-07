@@ -1,0 +1,82 @@
+---
+import Rating from '@/components/ui/Rating.astro';
+import type { TestimonialEntry } from '@/lib/content';
+
+interface Props {
+  testimonials: readonly TestimonialEntry[];
+  /** Optional small print under the quotes, e.g. that reviews are samples. */
+  note?: string | undefined;
+}
+
+const { testimonials, note } = Astro.props;
+---
+
+<ul class="testimonials" role="list">
+  {testimonials.map(({ data }) => (
+    <li>
+      <figure class="testimonial">
+        {data.rating !== undefined && <Rating value={data.rating} />}
+        <blockquote>
+          <p>{data.quote}</p>
+        </blockquote>
+        <figcaption>
+          <span class="testimonial__author">{data.author}</span>
+          {data.detail && <span class="testimonial__detail">{data.detail}</span>}
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+{note && <p class="testimonials__note">{note}</p>}
+
+<style>
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  .testimonial {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-s);
+    height: 100%;
+    padding: var(--space-m);
+    border-radius: var(--radius-m);
+    background-color: var(--color-bg);
+    box-shadow: var(--shadow-s);
+  }
+
+  blockquote {
+    font-family: var(--font-heading);
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+
+  blockquote p::before {
+    content: '\201C';
+  }
+  blockquote p::after {
+    content: '\201D';
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial__author {
+    font-weight: 700;
+  }
+
+  .testimonial__detail {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .testimonials__note {
+    margin-block-start: var(--space-m);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+</style>

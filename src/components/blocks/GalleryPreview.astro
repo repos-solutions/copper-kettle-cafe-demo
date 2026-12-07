@@ -1,0 +1,59 @@
+---
+import { Picture } from 'astro:assets';
+
+import type { GalleryImageEntry } from '@/lib/content';
+
+interface Props {
+  images: readonly GalleryImageEntry[];
+}
+
+const { images } = Astro.props;
+---
+
+<ul class="gallery-preview" role="list">
+  {images.map(({ data }) => (
+    <li>
+      <figure class="gallery-preview__item">
+        <Picture
+          src={data.image}
+          alt={data.alt}
+          widths={[320, 480, 800]}
+          sizes="(min-width: 48em) 25vw, 50vw"
+          formats={['avif', 'webp']}
+        />
+        {data.caption && <figcaption>{data.caption}</figcaption>}
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .gallery-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-s);
+  }
+
+  @media (min-width: 48em) {
+    .gallery-preview {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .gallery-preview__item {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .gallery-preview__item :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+  }
+
+  figcaption {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+</style>

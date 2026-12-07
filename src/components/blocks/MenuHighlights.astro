@@ -1,0 +1,26 @@
+---
+import MenuItem from '@/components/blocks/MenuItem.astro';
+import type { FeaturedMenuItem } from '@/lib/content';
+
+interface Props {
+  items: readonly FeaturedMenuItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="menu-highlights" role="list">
+  {items.map((item) => (
+    <li>
+      <MenuItem item={item} variant="card" label={item.sectionTitle} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .menu-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+
+export interface Feature {
+  title: string;
+  text: string;
+  icon?: IconName | undefined;
+}
+
+interface Props {
+  features: readonly Feature[];
+}
+
+const { features } = Astro.props;
+---
+
+<ul class="features" role="list">
+  {features.map((feature) => (
+    <li class="feature">
+      {feature.icon && (
+        <span class="feature__icon">
+          <Icon name={feature.icon} size={28} />
+        </span>
+      )}
+      <h3 class="feature__title">{feature.title}</h3>
+      <p>{feature.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+  }
+
+  .feature {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+  }
+
+  .feature__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-block-end: var(--space-2xs);
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+  }
+
+  .feature__title {
+    font-size: var(--step-1);
+  }
+
+  .feature p {
+    color: var(--color-text-muted);
+  }
+</style>

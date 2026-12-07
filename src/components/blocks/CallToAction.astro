@@ -1,0 +1,60 @@
+---
+/**
+ * A full-width dark band with a heading, short text and one action.
+ */
+import Button from '@/components/ui/Button.astro';
+import type { NavItem } from '@/types/business';
+
+interface Props {
+  heading: string;
+  text?: string | undefined;
+  action: NavItem;
+}
+
+const { heading, text, action } = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-heading">
+  <div class="container cta__inner">
+    <div class="cta__text">
+      <h2 id="cta-heading">{heading}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <Button href={action.href} variant="inverse" size="lg">
+      {action.label}
+    </Button>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding-block: var(--space-2xl);
+    background-color: var(--color-inverse-bg);
+    color: var(--color-inverse-text);
+    --color-focus: var(--color-inverse-focus);
+  }
+
+  .cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+  }
+
+  .cta__text {
+    display: grid;
+    gap: var(--space-2xs);
+    max-width: 40rem;
+  }
+
+  .cta h2 {
+    color: var(--color-inverse-text);
+    font-size: var(--step-4);
+  }
+
+  .cta p {
+    font-size: var(--step-1);
+    color: var(--color-inverse-muted);
+  }
+</style>

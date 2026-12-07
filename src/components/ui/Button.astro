@@ -2,12 +2,13 @@
 /**
  * Renders a link styled as a button when `href` is given, otherwise a <button>.
  */
-type Variant = 'primary' | 'secondary';
+type Variant = 'primary' | 'secondary' | 'inverse';
 type Size = 'sm' | 'md' | 'lg';
 
 interface Props {
   href?: string | undefined;
   type?: 'button' | 'submit' | 'reset' | undefined;
+  /** "inverse" is for dark backgrounds. */
   variant?: Variant | undefined;
   size?: Size | undefined;
   class?: string | undefined;
@@ -75,5 +76,15 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
   .btn--secondary:hover {
     background-color: var(--color-accent);
     color: var(--color-on-accent);
+  }
+
+  /* Light button for dark backgrounds */
+  .btn--inverse {
+    background-color: var(--cream-50);
+    color: var(--espresso-900);
+  }
+  .btn--inverse:hover {
+    background-color: var(--cream-200);
+    color: var(--espresso-900);
   }
 </style>

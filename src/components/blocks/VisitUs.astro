@@ -1,0 +1,90 @@
+---
+/**
+ * Opening hours, address and contact details side by side, with a
+ * directions link. Reads everything from the site config.
+ */
+import OpeningHours from '@/components/blocks/OpeningHours.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { getDirectionsUrl } from '@/lib/maps';
+
+const { address, contact, geo } = site;
+---
+
+<div class="visit">
+  <div class="visit__card">
+    <h3 class="visit__title">
+      <Icon name="clock" size={22} /> Opening hours
+    </h3>
+    <OpeningHours hours={site.openingHours} />
+  </div>
+
+  <div class="visit__card">
+    <h3 class="visit__title">
+      <Icon name="map-pin" size={22} /> Find us
+    </h3>
+    <address class="visit__details">
+      <p>
+        {address.streetAddress}
+        <br />
+        {address.locality}
+        {address.postalCode}
+      </p>
+      <p>
+        <a href={contact.phone.href}>{contact.phone.display}</a>
+        <br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+    </address>
+    <div class="visit__actions">
+      <Button href={getDirectionsUrl(geo)} variant="secondary" size="sm">
+        Get directions
+      </Button>
+      <Button href="/contact" variant="secondary" size="sm">
+        Contact us
+      </Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .visit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  .visit__card {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-bg);
+  }
+
+  .visit__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--step-2);
+  }
+
+  .visit__title :global(.icon) {
+    color: var(--color-accent);
+  }
+
+  .visit__details {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .visit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-2xs);
+  }
+</style>

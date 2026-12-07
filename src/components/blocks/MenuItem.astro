@@ -1,0 +1,101 @@
+---
+/**
+ * One menu item. "card" is for highlights; "row" (used on the Menu page)
+ * is a compact line with the price on the right.
+ */
+import DietaryTags from '@/components/ui/DietaryTags.astro';
+import { formatPrice } from '@/lib/format';
+import type { MenuItem } from '@/schemas/menu';
+
+interface Props {
+  item: MenuItem;
+  variant?: 'card' | 'row' | undefined;
+  /** Small label above the name, e.g. the menu section. */
+  label?: string | undefined;
+  headingLevel?: 3 | 4 | undefined;
+}
+
+const { item, variant = 'row', label, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+---
+
+<article class:list={['menu-item', `menu-item--${variant}`]}>
+  <div class="menu-item__main">
+    {label && <p class="menu-item__label">{label}</p>}
+    <Heading class="menu-item__name">{item.name}</Heading>
+    {item.description && <p class="menu-item__description">{item.description}</p>}
+    <DietaryTags codes={item.dietary} />
+  </div>
+  <p class="menu-item__price">
+    {item.price.map((option) => (
+      <span class="menu-item__price-option">
+        {option.label && <span class="menu-item__price-label">{option.label}</span>}
+        {formatPrice(option.amount)}
+      </span>
+    ))}
+  </p>
+</article>
+
+<style>
+  .menu-item {
+    display: flex;
+    gap: var(--space-s);
+  }
+
+  .menu-item__main {
+    display: grid;
+    gap: var(--space-3xs);
+    align-content: start;
+    flex: 1;
+  }
+
+  .menu-item__label {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .menu-item__name {
+    font-size: var(--step-1);
+  }
+
+  .menu-item__description {
+    color: var(--color-text-muted);
+  }
+
+  .menu-item__price {
+    display: grid;
+    gap: var(--space-3xs);
+    align-content: start;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: end;
+  }
+
+  .menu-item__price-label {
+    margin-inline-end: 0.4em;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  /* Card variant: boxed, price under the text */
+  .menu-item--card {
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-bg);
+    box-shadow: var(--shadow-s);
+  }
+
+  .menu-item--card .menu-item__price {
+    text-align: start;
+    font-size: var(--step-1);
+    color: var(--color-accent);
+  }
+</style>
