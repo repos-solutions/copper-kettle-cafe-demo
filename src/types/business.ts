@@ -71,6 +71,8 @@ export interface SiteConfig {
   lang: string;
   /** Open Graph locale, e.g. "en_GB". */
   ogLocale: string;
+  /** ISO 4217 currency code for prices, e.g. "GBP". */
+  currency: string;
   businessType: BusinessType;
   address: PostalAddress;
   geo: GeoLocation;

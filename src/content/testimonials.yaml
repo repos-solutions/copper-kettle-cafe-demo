@@ -1,0 +1,36 @@
+# Sample testimonials for a fictional café (see footerNote in src/config/site.ts).
+# For a real client, use genuine reviews only, with the customer's permission.
+
+- id: rhian
+  quote: Best flat white in Swansea, and the Welsh cakes are still warm at nine o'clock.
+  author: Rhian
+  detail: Sketty
+  rating: 5
+  featured: true
+  order: 1
+- id: tom
+  quote: We booked a table for Nan's 80th. The staff made such a fuss of her, and the Gower breakfast is a proper treat.
+  author: Tom
+  detail: Morriston
+  rating: 5
+  featured: true
+  order: 2
+- id: priya
+  quote: A lovely calm spot to work for an hour. Great coffee, and nobody rushes you.
+  author: Priya
+  detail: Uplands
+  rating: 5
+  featured: true
+  order: 3
+- id: gareth-and-emma
+  quote: Dog-friendly, family-friendly, and the vegan carrot cake is unreal.
+  author: Gareth & Emma
+  detail: Mumbles
+  rating: 5
+  order: 4
+- id: dafydd
+  quote: Came for the copperworks walk, stayed for the rarebit.
+  author: Dafydd
+  detail: Landore
+  rating: 4
+  order: 5

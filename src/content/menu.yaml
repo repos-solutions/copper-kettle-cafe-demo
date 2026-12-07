@@ -1,0 +1,138 @@
+# The Copper Kettle menu.
+# Each section needs a unique `id`. Prices are in pounds (e.g. 3.5 = £3.50).
+# Dietary codes: v = vegetarian, vg = vegan, gf = gluten-free, df = dairy-free
+
+- id: breakfast
+  title: Breakfast & brunch
+  availability: Served until 11:30am
+  order: 1
+  items:
+    - name: The Copper Kettle full Welsh
+      description: Smoked bacon, Welsh pork sausage, fried egg, black pudding, mushrooms, roast tomato, beans and toast.
+      price: 13.5
+      featured: true
+    - name: Gower breakfast
+      description: Penclawdd cockles and laverbread, smoked bacon and a fried egg on toasted sourdough. A Swansea classic.
+      price: 12
+      featured: true
+    - name: Smashed avocado
+      description: On toasted sourdough with chilli, lime and crumbled feta. Add a poached egg for £1.50.
+      price: 9.5
+      dietary: [v]
+    - name: Buttermilk pancakes
+      description: Stack of three with seasonal berries, maple syrup and crème fraîche.
+      price: 9
+      dietary: [v]
+    - name: Granola bowl
+      description: House-baked granola, coconut yoghurt, berry compote and toasted seeds.
+      price: 6.5
+      dietary: [vg, df]
+    - name: Bacon or sausage bap
+      description: Soft floured bap, your choice of sauce.
+      price: 5.5
+
+- id: lunch
+  title: Lunch
+  availability: Served 12 – 3pm
+  order: 2
+  items:
+    - name: Welsh rarebit
+      description: Caerphilly and ale rarebit on thick-cut toast, with a dressed side salad.
+      price: 9.5
+      dietary: [v]
+      featured: true
+    - name: Leek and potato soup
+      description: With sourdough and Welsh butter. Gluten-free bread available.
+      price: 6.5
+      dietary: [v]
+    - name: Ham and Caerphilly toastie
+      description: With wholegrain mustard and house slaw.
+      price: 8
+    - name: Halloumi and roast vegetable salad
+      description: Grilled halloumi, roast peppers and courgette, leaves, toasted seeds and lemon dressing.
+      price: 10.5
+      dietary: [v, gf]
+    - name: Fish finger brioche
+      description: Crispy fish fingers, tartare sauce and baby gem in a toasted brioche bun.
+      price: 10
+
+- id: cakes
+  title: Cakes & bakes
+  description: Baked here every morning.
+  order: 3
+  items:
+    - name: Welsh cakes
+      description: Two warm Welsh cakes, straight from the griddle.
+      price: 3
+      dietary: [v]
+      featured: true
+    - name: Bara brith
+      description: Traditional tea-soaked fruit loaf, served with Welsh butter.
+      price: 3.5
+      dietary: [v]
+    - name: Lemon drizzle
+      price: 3.8
+      dietary: [v]
+    - name: Chocolate brownie
+      price: 3.8
+      dietary: [v, gf]
+    - name: Carrot cake
+      description: With a vegan cream cheese-style frosting.
+      price: 4.2
+      dietary: [vg, df]
+    - name: Cinnamon bun
+      price: 3.6
+      dietary: [v]
+
+- id: coffee
+  title: Coffee
+  description: Our house espresso is a seasonal blend roasted for us in Wales.
+  notes:
+    - Oat, soya and coconut milk at no extra charge.
+    - Decaf available for every coffee.
+  order: 4
+  items:
+    - name: Espresso
+      price:
+        - { label: Single, amount: 2.4 }
+        - { label: Double, amount: 2.8 }
+    - name: Americano
+      price:
+        - { label: Regular, amount: 3 }
+        - { label: Large, amount: 3.4 }
+    - name: Flat white
+      price: 3.4
+    - name: Cappuccino
+      price:
+        - { label: Regular, amount: 3.4 }
+        - { label: Large, amount: 3.8 }
+    - name: Latte
+      price:
+        - { label: Regular, amount: 3.4 }
+        - { label: Large, amount: 3.8 }
+    - name: Mocha
+      price:
+        - { label: Regular, amount: 3.8 }
+        - { label: Large, amount: 4.2 }
+
+- id: drinks
+  title: Tea & other drinks
+  order: 5
+  items:
+    - name: Pot of tea
+      description: Breakfast, Earl Grey, green or peppermint.
+      price: 2.8
+    - name: Hot chocolate
+      description: With whipped cream and marshmallows.
+      price:
+        - { label: Regular, amount: 3.6 }
+        - { label: Large, amount: 4 }
+      dietary: [v]
+    - name: Chai latte
+      price: 3.6
+    - name: Fresh orange juice
+      price: 3.2
+      dietary: [vg, gf, df]
+    - name: Pressed apple juice
+      price: 3
+      dietary: [vg, gf, df]

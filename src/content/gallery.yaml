@@ -1,0 +1,54 @@
+# Gallery photos. `image` paths are relative to this file.
+# The current images are generated placeholders: replace each file (keep the
+# name, or update the path) and make sure the alt text describes the new photo.
+
+- id: cafe-interior
+  image: ../assets/images/gallery/cafe-interior.jpg
+  alt: The café's main room, with wooden tables, copper pendant lights and a long counter.
+  caption: Our corner of Landore
+  category: cafe
+  featured: true
+  order: 1
+- id: latte-art
+  image: ../assets/images/gallery/latte-art.jpg
+  alt: A flat white with a rosetta pattern in the milk foam, on a saucer.
+  caption: Flat white, made with our seasonal house blend
+  category: drink
+  featured: true
+  order: 2
+- id: welsh-cakes
+  image: ../assets/images/gallery/welsh-cakes.jpg
+  alt: A plate of golden Welsh cakes dusted with sugar.
+  caption: Welsh cakes, straight off the griddle
+  category: food
+  featured: true
+  order: 3
+- id: gower-breakfast
+  image: ../assets/images/gallery/gower-breakfast.jpg
+  alt: Cockles, laverbread, bacon and a fried egg on sourdough toast.
+  caption: The Gower breakfast
+  category: food
+  featured: true
+  order: 4
+- id: counter-bakes
+  image: ../assets/images/gallery/counter-bakes.jpg
+  alt: Cakes and bakes on stands along the counter.
+  caption: The morning's bakes
+  category: cafe
+  order: 5
+- id: pour-over
+  image: ../assets/images/gallery/pour-over.jpg
+  alt: Coffee being poured over a filter into a glass carafe.
+  category: drink
+  order: 6
+- id: rarebit
+  image: ../assets/images/gallery/rarebit.jpg
+  alt: Welsh rarebit on thick toast with a side salad.
+  caption: Caerphilly and ale rarebit
+  category: food
+  order: 7
+- id: window-seat
+  image: ../assets/images/gallery/window-seat.jpg
+  alt: A window seat with cushions, a pot of tea and a book.
+  category: cafe
+  order: 8

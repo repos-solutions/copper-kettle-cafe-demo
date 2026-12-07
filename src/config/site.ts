@@ -19,6 +19,7 @@ export const site: SiteConfig = {
     'The Copper Kettle is an independent café in Swansea serving speciality coffee, seasonal brunch and homemade cakes. Book a table or drop in.',
   lang: 'en-GB',
   ogLocale: 'en_GB',
+  currency: 'GBP',
   businessType: 'CafeOrCoffeeShop',
 
   address: {
