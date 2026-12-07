@@ -1,0 +1,90 @@
+/*
+ * Design tokens: the single source of truth for colour, type, spacing and
+ * shape. Components only read the *semantic* tokens (second block), so a new
+ * brand mostly means editing this file.
+ */
+
+:root {
+  /* ---- Brand palette (raw values) ---- */
+  --copper-300: #d9a07a; /* decorative on dark backgrounds */
+  --copper-500: #b87333; /* decorative only: 3.5:1 on cream, not for text */
+  --copper-700: #8a4a22; /* text, links and buttons: 6.3:1 on cream (AA) */
+  --copper-800: #6f3a1a; /* hover/active: 8.5:1 on cream */
+
+  --cream-50: #fbf6ee;
+  --cream-100: #f3e8d8;
+  --cream-200: #e8d7c0;
+
+  --espresso-900: #2b1d16;
+  --espresso-700: #5c4a3f;
+
+  --sage-700: #3f5e55;
+
+  /* ---- Semantic colours (use these in components) ---- */
+  --color-bg: var(--cream-50);
+  --color-surface: var(--cream-100);
+  --color-border: var(--cream-200);
+  --color-text: var(--espresso-900);
+  --color-text-muted: var(--espresso-700);
+  --color-heading: var(--espresso-900);
+  --color-link: var(--copper-700);
+  --color-link-hover: var(--copper-800);
+  --color-accent: var(--copper-700);
+  --color-accent-hover: var(--copper-800);
+  --color-on-accent: var(--cream-50);
+  --color-decor: var(--copper-500);
+  --color-focus: var(--copper-700);
+
+  /* Inverse (dark) areas such as the footer */
+  --color-inverse-bg: var(--espresso-900);
+  --color-inverse-text: var(--cream-50);
+  --color-inverse-muted: var(--cream-200);
+  --color-inverse-link: var(--copper-300);
+  --color-inverse-focus: var(--copper-300);
+
+  /* ---- Typography ---- */
+  --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid type scale: each step grows smoothly between ~360px and ~1280px viewports */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.13rem + 0.35vw, 1.4rem);
+  --step-2: clamp(1.44rem, 1.31rem + 0.6vw, 1.75rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1vw, 2.25rem);
+  --step-4: clamp(2.07rem, 1.7rem + 1.7vw, 3rem);
+  --step-5: clamp(2.49rem, 1.9rem + 2.7vw, 4rem);
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* ---- Spacing ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* ---- Layout ---- */
+  --container-max: 72rem;
+  --container-narrow: 44rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+
+  /* ---- Shape & depth ---- */
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-s: 0 1px 2px rgb(43 29 22 / 0.08);
+  --shadow-m: 0 4px 12px rgb(43 29 22 / 0.1);
+  --shadow-l: 0 12px 32px rgb(43 29 22 / 0.14);
+
+  /* ---- Motion ---- */
+  --duration-fast: 150ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

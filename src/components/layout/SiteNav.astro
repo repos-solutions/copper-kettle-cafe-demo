@@ -1,0 +1,164 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { isCurrentPage } from '@/lib/url';
+import type { NavItem } from '@/types/business';
+
+interface Props {
+  items: readonly NavItem[];
+  cta?: NavItem | undefined;
+}
+
+const { items, cta } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="site-nav" aria-label="Main" data-nav>
+  <button
+    class="site-nav__toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-nav-panel"
+    data-nav-toggle
+  >
+    <span class="site-nav__icon site-nav__icon--open">
+      <Icon name="menu" size={24} />
+    </span>
+    <span class="site-nav__icon site-nav__icon--close">
+      <Icon name="close" size={24} />
+    </span>
+    <!-- Not labelled "Menu": that would be confused with the café's Menu page -->
+    <span class="visually-hidden">Site navigation</span>
+  </button>
+
+  <div class="site-nav__panel" id="site-nav-panel" data-nav-panel>
+    <ul class="site-nav__list" role="list">
+      {items.map((item) => (
+        <li>
+          <a
+            class="site-nav__link"
+            href={item.href}
+            aria-current={isCurrentPage(item.href, currentPath) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    {cta && (
+      <div class="site-nav__cta">
+        <Button href={cta.href} size="sm">
+          {cta.label}
+        </Button>
+      </div>
+    )}
+  </div>
+</nav>
+
+<script>
+  import { initNav } from '@/scripts/nav';
+  initNav();
+</script>
+
+<style>
+  .site-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .site-nav__link {
+    display: block;
+    padding: var(--space-2xs) var(--space-3xs);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav__link:hover {
+    color: var(--color-link-hover);
+  }
+
+  .site-nav__link[aria-current='page'] {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .site-nav__cta {
+    margin-block-start: var(--space-s);
+  }
+
+  .site-nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+
+  .site-nav__toggle[aria-expanded='true'] .site-nav__icon--open,
+  .site-nav__toggle[aria-expanded='false'] .site-nav__icon--close {
+    display: none;
+  }
+
+  /* ---- Small screens with JavaScript: collapsible panel ---- */
+  @media (max-width: 47.99em) {
+    :global(.js) .site-nav__toggle {
+      display: inline-flex;
+    }
+
+    :global(.js) .site-nav__panel {
+      display: none;
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      padding: var(--space-s) var(--gutter) var(--space-m);
+      background-color: var(--color-bg);
+      border-block-end: 1px solid var(--color-border);
+      box-shadow: var(--shadow-m);
+    }
+
+    :global(.js) .site-nav[data-open] .site-nav__panel {
+      display: block;
+    }
+
+    .site-nav__link {
+      padding-block: var(--space-xs);
+      font-size: var(--step-1);
+    }
+  }
+
+  /* ---- Small screens without JavaScript: links wrap under the logo ---- */
+  @media (max-width: 47.99em) {
+    :global(html:not(.js)) .site-nav__list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: var(--space-s);
+    }
+  }
+
+  /* ---- Desktop: horizontal bar ---- */
+  @media (min-width: 48em) {
+    .site-nav__panel {
+      display: flex;
+      align-items: center;
+      gap: var(--space-m);
+    }
+
+    .site-nav__list {
+      flex-direction: row;
+      gap: var(--space-s);
+    }
+
+    .site-nav__cta {
+      margin-block-start: 0;
+    }
+  }
+</style>

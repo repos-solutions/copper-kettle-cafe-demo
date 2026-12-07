@@ -1,0 +1,143 @@
+---
+import OpeningHours from '@/components/blocks/OpeningHours.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { site } from '@/config/site';
+
+const year = new Date().getFullYear();
+const { address, contact } = site;
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo tone="inverse" />
+      <p>{site.tagline}. Speciality coffee, seasonal food and homemade cakes.</p>
+    </div>
+
+    <section aria-labelledby="footer-visit">
+      <h2 id="footer-visit" class="site-footer__heading">
+        Visit us
+      </h2>
+      <address class="site-footer__item">
+        <Icon name="map-pin" />
+        <span>
+          {address.streetAddress}
+          <br />
+          {address.locality}
+          {address.postalCode}
+        </span>
+      </address>
+    </section>
+
+    <section aria-labelledby="footer-hours">
+      <h2 id="footer-hours" class="site-footer__heading">
+        Opening hours
+      </h2>
+      <OpeningHours hours={site.openingHours} dayFormat="short" />
+    </section>
+
+    <section aria-labelledby="footer-contact">
+      <h2 id="footer-contact" class="site-footer__heading">
+        Get in touch
+      </h2>
+      <ul class="site-footer__list" role="list">
+        <li class="site-footer__item">
+          <Icon name="phone" />
+          <a href={contact.phone.href}>{contact.phone.display}</a>
+        </li>
+        <li class="site-footer__item">
+          <Icon name="mail" />
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </li>
+      </ul>
+      {site.social.length > 0 && (
+        <ul class="site-footer__social" role="list">
+          {site.social.map((link) => (
+            <li>
+              <a href={link.href} rel="noopener">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>
+      &copy; {year} {site.name}
+    </p>
+    {site.footerNote && <p>{site.footerNote}</p>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-xl) var(--space-l);
+    background-color: var(--color-inverse-bg);
+    color: var(--color-inverse-text);
+    font-size: var(--step--1);
+    --color-focus: var(--color-inverse-focus);
+  }
+
+  .site-footer a {
+    color: var(--color-inverse-link);
+  }
+  .site-footer a:hover {
+    color: var(--color-inverse-text);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-l);
+  }
+
+  .site-footer__brand p {
+    margin-block-start: var(--space-s);
+    color: var(--color-inverse-muted);
+    max-width: 30ch;
+  }
+
+  .site-footer__heading {
+    margin-block-end: var(--space-xs);
+    font-size: var(--step-1);
+    color: var(--color-inverse-text);
+  }
+
+  .site-footer__list {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .site-footer__item {
+    display: flex;
+    gap: var(--space-2xs);
+    align-items: flex-start;
+  }
+
+  .site-footer__item :global(.icon) {
+    margin-block-start: 0.2em;
+    color: var(--color-inverse-link);
+  }
+
+  .site-footer__social {
+    display: flex;
+    gap: var(--space-s);
+    margin-block-start: var(--space-s);
+    font-weight: 600;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-l);
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid rgb(251 246 238 / 0.15);
+    color: var(--color-inverse-muted);
+  }
+</style>

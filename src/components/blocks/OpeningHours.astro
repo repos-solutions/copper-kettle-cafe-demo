@@ -1,0 +1,59 @@
+---
+import { formatDays, formatTime, isClosed, type DayFormat } from '@/lib/hours';
+import type { OpeningHoursEntry } from '@/types/business';
+
+interface Props {
+  hours: readonly OpeningHoursEntry[];
+  dayFormat?: DayFormat | undefined;
+}
+
+const { hours, dayFormat = 'long' } = Astro.props;
+---
+
+<dl class="hours">
+  {hours.map((entry) => (
+    <div class="hours__row">
+      <dt>{formatDays(entry.days, dayFormat)}</dt>
+      <dd>
+        {isClosed(entry) ? (
+          'Closed'
+        ) : (
+          <>
+            <time datetime={entry.opens}>{formatTime(entry.opens)}</time>
+            {' – '}
+            <time datetime={entry.closes}>{formatTime(entry.closes)}</time>
+          </>
+        )}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .hours {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .hours__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: var(--space-s);
+    padding-block: var(--space-3xs);
+    border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  }
+
+  .hours__row:last-child {
+    border-block-end: 0;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

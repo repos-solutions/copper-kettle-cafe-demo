@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string | undefined;
+  intro?: string | undefined;
+}
+
+const { title, eyebrow, intro } = Astro.props;
+---
+
+<header class="page-hero section--surface">
+  <div class="container flow">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {intro && <p class="lede">{intro}</p>}
+  </div>
+</header>
+
+<style>
+  .page-hero {
+    padding-block: var(--space-2xl) var(--space-xl);
+    border-block-end: 1px solid var(--color-border);
+    --flow-space: var(--space-s);
+  }
+</style>

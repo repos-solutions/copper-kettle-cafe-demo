@@ -1,0 +1,32 @@
+---
+import SiteNav from '@/components/layout/SiteNav.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { site } from '@/config/site';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+    <SiteNav items={site.nav} cta={site.cta} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgb(251 246 238 / 0.92); /* --cream-50, slightly see-through */
+    backdrop-filter: blur(8px);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-block: var(--space-xs);
+  }
+</style>

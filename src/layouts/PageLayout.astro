@@ -1,0 +1,19 @@
+---
+/** Layout for inner pages: BaseLayout plus a page heading area. */
+import PageHero from '@/components/blocks/PageHero.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  eyebrow?: string | undefined;
+  intro?: string | undefined;
+}
+
+const { title, description, eyebrow, intro } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero title={title} eyebrow={eyebrow} intro={intro} />
+  <slot />
+</BaseLayout>

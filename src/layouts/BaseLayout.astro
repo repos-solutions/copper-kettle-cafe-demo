@@ -1,0 +1,51 @@
+---
+// Self-hosted fonts (bundled from npm, nothing is loaded from Google)
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/source-sans-3';
+// Global styles, in cascade order
+import '@/styles/tokens.css';
+import '@/styles/reset.css';
+import '@/styles/global.css';
+import '@/styles/utilities.css';
+
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SkipLink from '@/components/layout/SkipLink.astro';
+import SEO from '@/components/seo/SEO.astro';
+import { site } from '@/config/site';
+
+interface Props {
+  /** Leave out on the home page. */
+  title?: string | undefined;
+  description?: string | undefined;
+  noindex?: boolean | undefined;
+}
+
+const { title, description = site.description, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Lets CSS know JavaScript is available, before first paint (avoids a flash of the open mobile menu) -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <SEO title={title} description={description} noindex={noindex} />
+    <meta name="theme-color" content="#fbf6ee" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
+  </head>
+  <body>
+    <SkipLink />
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

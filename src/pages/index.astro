@@ -1,18 +1,54 @@
 ---
-// Temporary placeholder page. Replaced in Phase 1 by a page using BaseLayout.
+import Button from '@/components/ui/Button.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/config/site';
 ---
 
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>The Copper Kettle | Independent café in Swansea</title>
-  </head>
-  <body>
-    <h1>The Copper Kettle</h1>
-    <p>Independent café in Swansea. Website coming soon.</p>
-  </body>
-</html>
+<BaseLayout>
+  <section class="hero section">
+    <div class="container flow">
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>Good coffee, proper food and a warm welcome</h1>
+      <p class="lede">
+        Speciality coffee roasted in Wales, seasonal brunch and cakes baked every morning, a short
+        walk from the old copperworks that gave Swansea its nickname.
+      </p>
+      <div class="hero__actions">
+        <Button href="/menu" size="lg">
+          See our menu
+        </Button>
+        <Button href={site.cta.href} variant="secondary" size="lg">
+          {site.cta.label}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container container--narrow flow">
+      <h2>More coming soon</h2>
+      <p>
+        This is a temporary home page. The full version, with menu highlights, opening hours and
+        testimonials, arrives in Phase 3.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-section);
+    --flow-space: var(--space-m);
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-block-start: var(--space-2xs);
+  }
+</style>

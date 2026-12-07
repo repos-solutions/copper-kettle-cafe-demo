@@ -1,0 +1,100 @@
+---
+import { site } from '@/config/site';
+
+interface Props {
+  /** "inverse" for dark backgrounds such as the footer. */
+  tone?: 'default' | 'inverse' | undefined;
+}
+
+const { tone = 'default' } = Astro.props;
+---
+
+<a href="/" class:list={['logo', `logo--${tone}`]}>
+  <svg class="logo__mark" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+    <path
+      class="logo__line"
+      d="M15 22C13 14 17.5 10 24 10s11 4 9 12"
+      fill="none"
+      stroke-width="3"
+      stroke-linecap="round"
+    ></path>
+    <circle class="logo__fill" cx="24" cy="15.5" r="2.5"></circle>
+    <path class="logo__fill" d="M17 23.5c1.6-3.2 4-4.6 7-4.6s5.4 1.4 7 4.6z"></path>
+    <path
+      class="logo__fill"
+      d="M8.5 38.5c0-9.2 6.8-14 15.5-14s15.5 4.8 15.5 14a2 2 0 0 1-2 2h-27a2 2 0 0 1-2-2z"
+    ></path>
+    <path
+      class="logo__line"
+      d="M37.5 31.5 44 24"
+      fill="none"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    ></path>
+  </svg>
+  <span class="logo__text">
+    <span class="logo__the">The</span>
+    {site.name.replace(/^The\s+/, '')}
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    text-decoration: none;
+    color: var(--color-heading);
+  }
+
+  .logo:hover {
+    color: var(--color-heading);
+  }
+
+  .logo__mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .logo__fill {
+    fill: var(--color-decor);
+  }
+  .logo__line {
+    stroke: var(--color-decor);
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-heading);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .logo__the {
+    font-family: var(--font-body);
+    font-size: 0.6em;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-block-end: 0.15em;
+  }
+
+  /* Inverse tone for dark backgrounds */
+  .logo--inverse,
+  .logo--inverse:hover {
+    color: var(--color-inverse-text);
+  }
+  .logo--inverse .logo__fill {
+    fill: var(--color-inverse-link);
+  }
+  .logo--inverse .logo__line {
+    stroke: var(--color-inverse-link);
+  }
+  .logo--inverse .logo__the {
+    color: var(--color-inverse-link);
+  }
+</style>
