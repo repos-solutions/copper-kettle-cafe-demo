@@ -72,6 +72,21 @@ export const site: SiteConfig = {
     successPath: '/thank-you',
   },
 
+  priceRange: '££',
+  cuisine: ['Welsh', 'British', 'Breakfast', 'Brunch', 'Coffee'],
+
+  seo: {
+    // A fictional café shouldn't appear in real search results, so the demo
+    // tells search engines not to index it. Set to true for a real client.
+    allowIndexing: false,
+    ogImage: {
+      src: '/og-image.png',
+      alt: 'The Copper Kettle: independent café in Swansea',
+      width: 1200,
+      height: 630,
+    },
+  },
+
   footerNote:
     'The Copper Kettle is a fictional café. This website is a design and development demo.',
 };

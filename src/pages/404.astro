@@ -1,0 +1,46 @@
+---
+/**
+ * Netlify serves dist/404.html automatically for any missing page.
+ */
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/config/site';
+import PageLayout from '@/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Page not found"
+  description="Sorry, we couldn't find that page."
+  noindex
+  eyebrow="Error 404"
+  intro="Sorry, we couldn't find that page. It may have moved, or the link might be mistyped."
+>
+  <section class="section">
+    <div class="container container--narrow not-found">
+      <p>Here are some places you might be looking for:</p>
+      <ul class="not-found__links" role="list">
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div>
+        <Button href="/">Back to the home page</Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    font-weight: 600;
+  }
+</style>

@@ -9,12 +9,18 @@ interface Props {
   eyebrow?: string | undefined;
   intro?: string | undefined;
   noindex?: boolean | undefined;
+  structuredData?: boolean | undefined;
 }
 
-const { title, description, eyebrow, intro, noindex } = Astro.props;
+const { title, description, eyebrow, intro, noindex, structuredData } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex}>
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={noindex}
+  structuredData={structuredData}
+>
   <PageHero title={title} eyebrow={eyebrow} intro={intro} />
   <slot />
 </BaseLayout>

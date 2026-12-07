@@ -87,6 +87,20 @@ export interface SiteConfig {
     /** Page shown after a form is submitted without JavaScript. */
     successPath: string;
   };
+  /** Price indication for search engines, e.g. "££". */
+  priceRange?: string;
+  /** Types of food served, for search engines, e.g. ["Welsh", "Breakfast"]. */
+  cuisine?: readonly string[];
+  /** Search engine and social sharing settings. */
+  seo: {
+    /**
+     * false adds "noindex" to every page so search engines leave the site out
+     * of their results, e.g. for demos or sites still being built.
+     */
+    allowIndexing: boolean;
+    /** Default image for social sharing (in /public), 1200×630 recommended. */
+    ogImage: { src: string; alt: string; width: number; height: number };
+  };
   /** Optional note shown in the footer, e.g. that the business is fictional. */
   footerNote?: string;
 }
