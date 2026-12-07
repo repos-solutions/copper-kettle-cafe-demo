@@ -24,8 +24,7 @@ const { address, contact } = site;
         <span>
           {address.streetAddress}
           <br />
-          {address.locality}
-          {address.postalCode}
+          {`${address.locality} ${address.postalCode}`}
         </span>
       </address>
     </section>

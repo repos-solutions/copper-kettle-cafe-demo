@@ -18,9 +18,21 @@ const { items } = Astro.props;
 </ul>
 
 <style>
+  /* 1, 2 or 4 columns, so four cards never leave one on its own row */
   .menu-highlights {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: var(--space-m);
+  }
+
+  @media (min-width: 36em) {
+    .menu-highlights {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .menu-highlights {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 </style>

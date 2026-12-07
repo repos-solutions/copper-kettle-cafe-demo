@@ -28,8 +28,7 @@ const { address, contact, geo } = site;
       <p>
         {address.streetAddress}
         <br />
-        {address.locality}
-        {address.postalCode}
+        {`${address.locality} ${address.postalCode}`}
       </p>
       <p>
         <a href={contact.phone.href}>{contact.phone.display}</a>

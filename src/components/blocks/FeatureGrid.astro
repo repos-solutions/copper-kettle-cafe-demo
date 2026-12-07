@@ -15,7 +15,7 @@ interface Props {
 const { features } = Astro.props;
 ---
 
-<ul class="features" role="list">
+<ul class="features" role="list" data-count={features.length}>
   {features.map((feature) => (
     <li class="feature">
       {feature.icon && (
@@ -30,10 +30,37 @@ const { features } = Astro.props;
 </ul>
 
 <style>
+  /*
+   * Columns depend on the number of items, so rows are always full:
+   * 2 or 4 items go 1 → 2 → (4) columns; 3 items go 1 → 3 columns.
+   * Any other count falls back to as many columns as fit.
+   */
   .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-l);
+  }
+
+  .features:is([data-count='2'], [data-count='3'], [data-count='4']) {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 36em) {
+    .features:is([data-count='2'], [data-count='4']) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 48em) {
+    .features[data-count='3'] {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .features[data-count='4'] {
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 
   .feature {
@@ -49,7 +76,8 @@ const { features } = Astro.props;
     height: 3.5rem;
     margin-block-end: var(--space-2xs);
     border-radius: 50%;
-    background-color: var(--color-surface);
+    /* Page background, so the circle stands out on tinted sections */
+    background-color: var(--color-bg);
     color: var(--color-accent);
   }
 
