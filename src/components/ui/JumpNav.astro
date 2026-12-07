@@ -1,0 +1,48 @@
+---
+/**
+ * A row of links to sections further down the same page.
+ */
+import type { NavItem } from '@/types/business';
+
+interface Props {
+  /** Accessible name, e.g. "Menu sections". */
+  label: string;
+  items: readonly NavItem[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav class="jump-nav" aria-label={label}>
+  <ul role="list">
+    {items.map((item) => (
+      <li>
+        <a href={item.href}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.4em 1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  a:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>

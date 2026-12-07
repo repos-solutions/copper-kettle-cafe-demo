@@ -1,0 +1,93 @@
+---
+export interface Milestone {
+  year: string;
+  title: string;
+  text: string;
+}
+
+interface Props {
+  items: readonly Milestone[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="timeline" role="list">
+  {items.map((item) => (
+    <li class="timeline__item">
+      <p class="timeline__year">{item.year}</p>
+      <div class="timeline__body">
+        <h3 class="timeline__title">{item.title}</h3>
+        <p>{item.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline {
+    --marker-size: 1rem;
+    position: relative;
+    display: grid;
+    gap: var(--space-l);
+    max-width: 48rem;
+  }
+
+  /* The vertical line */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: calc(var(--marker-size) / 2 - 1px);
+    width: 2px;
+    background-color: var(--color-border);
+  }
+
+  .timeline__item {
+    position: relative;
+    display: grid;
+    gap: var(--space-3xs) var(--space-m);
+    padding-inline-start: calc(var(--marker-size) + var(--space-m));
+  }
+
+  /* The dot on the line */
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: 0;
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border: 3px solid var(--color-bg);
+    border-radius: 50%;
+    background-color: var(--color-decor);
+    box-shadow: 0 0 0 2px var(--color-decor);
+  }
+
+  .timeline__year {
+    font-family: var(--font-heading);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-accent);
+  }
+
+  .timeline__title {
+    font-size: var(--step-1);
+  }
+
+  .timeline__body {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .timeline__body p {
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 40em) {
+    .timeline__item {
+      grid-template-columns: 6rem 1fr;
+    }
+  }
+</style>

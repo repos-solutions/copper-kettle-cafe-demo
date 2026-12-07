@@ -1,0 +1,75 @@
+---
+/**
+ * Explains the dietary codes and shows the allergen notice.
+ */
+import { DIETARY_INFO } from '@/lib/dietary';
+
+interface Props {
+  allergenNotice?: string | undefined;
+}
+
+const {
+  allergenNotice = 'If you have a food allergy or intolerance, please speak to a member of our team before ordering. Full allergen information is available for every dish.',
+} = Astro.props;
+
+const entries = Object.values(DIETARY_INFO);
+---
+
+<aside class="dietary-key" aria-labelledby="dietary-key-heading">
+  <h2 id="dietary-key-heading" class="dietary-key__heading">
+    Dietary key
+  </h2>
+  <ul class="dietary-key__list" role="list">
+    {entries.map((info) => (
+      <li>
+        <span class="dietary-key__abbr" aria-hidden="true">
+          {info.abbr}
+        </span>
+        {info.label}
+      </li>
+    ))}
+  </ul>
+  <p class="dietary-key__notice">{allergenNotice}</p>
+</aside>
+
+<style>
+  .dietary-key {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-bg);
+  }
+
+  .dietary-key__heading {
+    font-size: var(--step-1);
+  }
+
+  .dietary-key__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+  }
+
+  .dietary-key__list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .dietary-key__abbr {
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+  }
+
+  .dietary-key__notice {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+</style>

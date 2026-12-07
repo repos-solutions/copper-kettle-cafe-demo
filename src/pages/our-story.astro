@@ -1,16 +1,87 @@
 ---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+
+import CallToAction from '@/components/blocks/CallToAction.astro';
+import FeatureGrid from '@/components/blocks/FeatureGrid.astro';
+import Timeline from '@/components/blocks/Timeline.astro';
+import Prose from '@/components/ui/Prose.astro';
+import Section from '@/components/ui/Section.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/content';
+
+const page = await getPage('our-story');
+const { Content } = await render(page);
+const { title, description, eyebrow, intro, image, values, milestones } = page.data;
 ---
 
-<PageLayout
-  title="Our Story"
-  description="How The Copper Kettle began: an independent Swansea café built on good coffee, local produce and the city's copper-making history."
-  eyebrow="About us"
-  intro="A small café with a big love of coffee, community and Swansea's copper heritage."
->
-  <section class="section">
-    <div class="container container--narrow flow">
-      <p>This page is under construction and will be completed in Phase 4.</p>
+<PageLayout title={title} description={description} eyebrow={eyebrow} intro={intro}>
+  <section class="section" aria-label="Our story">
+    <div class="container story">
+      <Prose>
+        <Content />
+      </Prose>
+      {image && (
+        <div class="story__media">
+          <Picture
+            src={image.src}
+            alt={image.alt}
+            widths={[400, 600, 900]}
+            sizes="(min-width: 56em) 35vw, 100vw"
+            formats={['avif', 'webp']}
+          />
+        </div>
+      )}
     </div>
   </section>
+
+  {values.length > 0 && (
+    <Section tone="surface" eyebrow="What matters to us" heading="Our values" id="values">
+      <FeatureGrid features={values} />
+    </Section>
+  )}
+
+  {milestones.length > 0 && (
+    <Section
+      eyebrow="Copperopolis to coffee"
+      heading="A little bit of history"
+      intro="Swansea once smelted much of the world's copper. Here's how our corner of Landore got from furnaces to flat whites."
+      id="history"
+    >
+      <Timeline items={milestones} />
+    </Section>
+  )}
+
+  <CallToAction
+    heading="Come and say hello"
+    text="Pop in after a walk around the old copperworks. The kettle's always on."
+    action={{ label: 'Find us', href: '/contact' }}
+  />
 </PageLayout>
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .story__media :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-m);
+  }
+
+  @media (min-width: 56em) {
+    .story {
+      grid-template-columns: 1.6fr 1fr;
+    }
+
+    .story__media {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

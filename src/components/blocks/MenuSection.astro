@@ -1,0 +1,61 @@
+---
+/**
+ * One section of the full menu: a Section with the items as a list.
+ * The availability (e.g. "Served until 11:30am") is shown above the heading.
+ */
+import MenuItem from '@/components/blocks/MenuItem.astro';
+import Section from '@/components/ui/Section.astro';
+import type { MenuSection } from '@/schemas/menu';
+
+interface Props {
+  id: string;
+  section: MenuSection;
+  tone?: 'default' | 'surface' | undefined;
+}
+
+const { id, section, tone = 'default' } = Astro.props;
+---
+
+<Section
+  id={id}
+  heading={section.title}
+  eyebrow={section.availability}
+  intro={section.description}
+  tone={tone}
+  width="narrow"
+>
+  <ul class="menu-list" role="list">
+    {section.items.map((item) => (
+      <li>
+        <MenuItem item={item} />
+      </li>
+    ))}
+  </ul>
+  {section.notes.length > 0 && (
+    <ul class="menu-notes" role="list">
+      {section.notes.map((note) => (
+        <li>{note}</li>
+      ))}
+    </ul>
+  )}
+</Section>
+
+<style>
+  .menu-list > li {
+    padding-block: var(--space-s);
+    border-block-end: 1px dashed var(--color-border);
+  }
+
+  .menu-list > li:first-child {
+    padding-block-start: 0;
+  }
+
+  .menu-notes {
+    display: grid;
+    gap: var(--space-3xs);
+    margin-block-start: var(--space-m);
+    font-size: var(--step--1);
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+</style>

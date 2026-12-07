@@ -1,16 +1,49 @@
 ---
+import CallToAction from '@/components/blocks/CallToAction.astro';
+import DietaryKey from '@/components/blocks/DietaryKey.astro';
+import MenuSection from '@/components/blocks/MenuSection.astro';
+import JumpNav from '@/components/ui/JumpNav.astro';
+import { site } from '@/config/site';
 import PageLayout from '@/layouts/PageLayout.astro';
+import { getMenuSections } from '@/lib/content';
+
+const sections = await getMenuSections();
+const jumpLinks = sections.map((section) => ({
+  label: section.data.title,
+  href: `#${section.id}`,
+}));
 ---
 
 <PageLayout
   title="Menu"
   description="Breakfast, brunch, lunch, cakes and speciality coffee at The Copper Kettle in Swansea, with vegetarian, vegan and gluten-free options."
   eyebrow="Food & drink"
-  intro="Seasonal dishes, homemade bakes and coffee from Welsh roasters."
+  intro="Seasonal dishes, homemade bakes and coffee roasted in Wales. Everything is made here, and when it's gone, it's gone."
 >
-  <section class="section">
-    <div class="container container--narrow flow">
-      <p>This page is under construction and will be completed in Phase 4.</p>
-    </div>
-  </section>
+  <div class="container container--narrow menu-intro">
+    <JumpNav label="Menu sections" items={jumpLinks} />
+    <DietaryKey />
+  </div>
+
+  {sections.map((section, index) => (
+    <MenuSection
+      id={section.id}
+      section={section.data}
+      tone={index % 2 === 1 ? 'surface' : 'default'}
+    />
+  ))}
+
+  <CallToAction
+    heading="Hungry yet?"
+    text="Drop in, or book a table for brunch with friends."
+    action={site.cta}
+  />
 </PageLayout>
+
+<style>
+  .menu-intro {
+    display: grid;
+    gap: var(--space-m);
+    padding-block-start: var(--space-l);
+  }
+</style>

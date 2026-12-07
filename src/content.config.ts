@@ -3,11 +3,12 @@
  * against the schemas, and gives us typed data via getCollection().
  * https://docs.astro.build/en/guides/content-collections/
  */
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 
 import { createGalleryImageSchema } from '@/schemas/gallery';
 import { menuSectionSchema } from '@/schemas/menu';
+import { createPageSchema } from '@/schemas/page';
 import { testimonialSchema } from '@/schemas/testimonial';
 
 const menu = defineCollection({
@@ -25,4 +26,10 @@ const gallery = defineCollection({
   schema: createGalleryImageSchema,
 });
 
-export const collections = { menu, testimonials, gallery };
+// One Markdown file per page, e.g. src/content/pages/our-story.md (id: "our-story")
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: createPageSchema,
+});
+
+export const collections = { menu, testimonials, gallery, pages };
