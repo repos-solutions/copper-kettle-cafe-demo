@@ -1,0 +1,131 @@
+---
+/**
+ * Markup for the photo viewer. Behaviour lives in src/scripts/lightbox.ts.
+ * The <img> has no src until a photo is opened, so nothing extra downloads.
+ */
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<dialog class="lightbox" aria-label="Photo viewer" data-lightbox>
+  <figure class="lightbox__figure">
+    <img class="lightbox__image" alt="" decoding="async" data-lightbox-image />
+    <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+  </figure>
+
+  <p class="lightbox__counter" aria-live="polite" data-lightbox-counter></p>
+
+  <button class="lightbox__button lightbox__close" type="button" data-lightbox-close>
+    <Icon name="close" size={24} />
+    <span class="visually-hidden">Close photo viewer</span>
+  </button>
+  <button class="lightbox__button lightbox__prev" type="button" data-lightbox-prev>
+    <Icon name="arrow-left" size={24} />
+    <span class="visually-hidden">Previous photo</span>
+  </button>
+  <button class="lightbox__button lightbox__next" type="button" data-lightbox-next>
+    <Icon name="arrow-right" size={24} />
+    <span class="visually-hidden">Next photo</span>
+  </button>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-xl) var(--space-s) var(--space-l);
+    border: 0;
+    background: transparent;
+    color: var(--color-inverse-text);
+    --color-focus: var(--color-inverse-focus);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+  }
+
+  .lightbox::backdrop {
+    background-color: rgb(20 13 10 / 0.92);
+  }
+
+  .lightbox__figure {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: center;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .lightbox__image {
+    max-width: min(100%, 75rem);
+    max-height: calc(100dvh - 10rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-m);
+  }
+
+  .lightbox__caption {
+    text-align: center;
+  }
+
+  .lightbox__counter {
+    font-size: var(--step--1);
+    color: var(--color-inverse-muted);
+  }
+
+  .lightbox__button {
+    position: fixed;
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgb(251 246 238 / 0.12);
+    color: var(--color-inverse-text);
+    cursor: pointer;
+  }
+
+  .lightbox__button:hover {
+    background-color: rgb(251 246 238 / 0.25);
+  }
+
+  .lightbox__close {
+    top: var(--space-s);
+    right: var(--space-s);
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .lightbox__prev {
+    left: var(--space-s);
+  }
+  .lightbox__next {
+    right: var(--space-s);
+  }
+
+  /* On small screens, put prev/next at the bottom so they don't cover the photo */
+  @media (max-width: 47.99em) {
+    .lightbox__prev,
+    .lightbox__next {
+      top: auto;
+      bottom: var(--space-s);
+      translate: none;
+    }
+  }
+
+  /* Stop the page scrolling behind the open viewer */
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+</style>

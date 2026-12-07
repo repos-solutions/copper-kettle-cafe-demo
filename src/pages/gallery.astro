@@ -1,16 +1,28 @@
 ---
+import CallToAction from '@/components/blocks/CallToAction.astro';
+import GalleryGrid from '@/components/blocks/GalleryGrid.astro';
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/config/site';
 import PageLayout from '@/layouts/PageLayout.astro';
+import { getGalleryImages } from '@/lib/content';
+import { GALLERY_CATEGORY_LABELS } from '@/lib/gallery';
+
+const images = await getGalleryImages();
 ---
 
 <PageLayout
   title="Gallery"
   description="Photos of The Copper Kettle café in Swansea: our food, our coffee and our cosy corner of Landore."
   eyebrow="Take a look"
-  intro="A glimpse of the café, the food and the people who make it."
+  intro="A glimpse of the café, the food and the coffee. Select a photo to see it larger."
 >
-  <section class="section">
-    <div class="container container--narrow flow">
-      <p>This page is under construction and will be completed in Phase 5.</p>
-    </div>
-  </section>
+  <Section id="photos">
+    <GalleryGrid images={images} categoryLabels={GALLERY_CATEGORY_LABELS} />
+  </Section>
+
+  <CallToAction
+    heading="Looks good?"
+    text="It tastes even better. Drop in, or book a table for your next catch-up."
+    action={site.cta}
+  />
 </PageLayout>

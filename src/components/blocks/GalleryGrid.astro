@@ -1,0 +1,177 @@
+---
+/**
+ * Photo gallery: category filters, a masonry-style grid of thumbnails and a
+ * lightbox. Each thumbnail links to a large version of the photo, so it still
+ * works without JavaScript.
+ */
+import { getImage, Picture } from 'astro:assets';
+
+import Lightbox from '@/components/ui/Lightbox.astro';
+import type { GalleryImageEntry } from '@/lib/content';
+import type { GalleryCategory } from '@/schemas/gallery';
+
+interface Props {
+  images: readonly GalleryImageEntry[];
+  /** Filter buttons to show, in order, e.g. { cafe: 'The café', food: 'Food' }. */
+  categoryLabels?: Partial<Record<GalleryCategory, string>> | undefined;
+}
+
+const { images, categoryLabels = {} } = Astro.props;
+
+/** Largest size used in the lightbox: never upscaled beyond the original. */
+const LIGHTBOX_MAX_WIDTH = 1600;
+
+const items = await Promise.all(
+  images.map(async ({ id, data }) => {
+    const large = await getImage({
+      src: data.image,
+      width: Math.min(LIGHTBOX_MAX_WIDTH, data.image.width),
+      format: 'webp',
+    });
+    return { id, data, largeSrc: large.src };
+  }),
+);
+
+// Only offer filters for categories that actually have photos.
+const filters = Object.entries(categoryLabels).filter(([category]) =>
+  images.some(({ data }) => data.category === category),
+);
+---
+
+<div class="gallery" data-gallery>
+  {filters.length > 1 && (
+    <div class="gallery__filters" role="group" aria-label="Filter photos">
+      <button type="button" class="gallery__filter" aria-pressed="true" data-gallery-filter="all">
+        All
+      </button>
+      {filters.map(([category, label]) => (
+        <button
+          type="button"
+          class="gallery__filter"
+          aria-pressed="false"
+          data-gallery-filter={category}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+
+  <ul class="gallery__grid" role="list">
+    {items.map(({ id, data, largeSrc }) => (
+      <li class="gallery__item" data-category={data.category} id={`photo-${id}`}>
+        <a
+          class="gallery__link"
+          href={largeSrc}
+          data-gallery-link
+          data-caption={data.caption ?? ''}
+        >
+          <Picture
+            src={data.image}
+            alt={data.alt}
+            widths={[320, 480, 720]}
+            sizes="(min-width: 64em) 33vw, (min-width: 36em) 50vw, 100vw"
+            formats={['avif', 'webp']}
+          />
+          <span class="visually-hidden">(opens a larger version)</span>
+        </a>
+        {data.caption && <p class="gallery__caption">{data.caption}</p>}
+      </li>
+    ))}
+  </ul>
+
+  <Lightbox />
+</div>
+
+<script>
+  import { initGallery } from '@/scripts/gallery';
+
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    initGallery(gallery);
+  }
+</script>
+
+<style>
+  /* Filters only make sense with JavaScript, so hide them without it */
+  .gallery__filters {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-end: var(--space-l);
+  }
+
+  :global(.js) .gallery__filters {
+    display: flex;
+  }
+
+  .gallery__filter {
+    padding: 0.45em 1.1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .gallery__filter:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .gallery__filter[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* Masonry-style columns keep each photo's natural shape */
+  .gallery__grid {
+    columns: 1;
+    column-gap: var(--space-s);
+  }
+
+  @media (min-width: 36em) {
+    .gallery__grid {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .gallery__grid {
+      columns: 3;
+    }
+  }
+
+  .gallery__item {
+    break-inside: avoid;
+    margin-block-end: var(--space-s);
+  }
+
+  .gallery__item[hidden] {
+    display: none;
+  }
+
+  .gallery__link {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-m);
+  }
+
+  .gallery__link :global(img) {
+    width: 100%;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .gallery__link:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .gallery__caption {
+    margin-block-start: var(--space-2xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+</style>
