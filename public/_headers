@@ -1,0 +1,24 @@
+# Security and caching headers. Netlify and Cloudflare Pages both read this
+# file (same format on both), so it works unchanged on either host.
+# https://docs.netlify.com/manage/routing/headers/
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# Headers for every page:
+# - X-Content-Type-Options: don't let browsers guess file types
+# - Referrer-Policy: send only the site's address (not the full URL) to other sites
+# - Permissions-Policy: the site doesn't use the camera, microphone or location
+# - Content-Security-Policy: only load resources from this site, except the
+#   Google Maps iframe on the Contact page (loaded only after a click) and
+#   Web3Forms, which receives form submissions when PUBLIC_FORMS_PROVIDER is
+#   "web3forms". 'unsafe-inline' is needed because Astro inlines small scripts.
+#   Comments must stay outside the indented blocks below.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'
+
+# Files in /_astro/ have a content hash in their names, so they never change:
+# browsers can cache them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

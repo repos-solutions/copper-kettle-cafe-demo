@@ -1,3 +1,5 @@
+import { PUBLIC_GOOGLE_MAPS_EMBED_KEY } from 'astro:env/server';
+
 import type { GeoLocation } from '@/types/business';
 
 /**
@@ -23,7 +25,7 @@ export function getMapUrl({ latitude, longitude }: GeoLocation): string {
  * isn't an officially documented API, so use a key for client sites.
  */
 export function getMapEmbedUrl({ latitude, longitude }: GeoLocation, zoom = 15): string {
-  const key: string | undefined = import.meta.env['PUBLIC_GOOGLE_MAPS_EMBED_KEY'];
+  const key = PUBLIC_GOOGLE_MAPS_EMBED_KEY;
   const location = `${latitude},${longitude}`;
 
   if (key) {

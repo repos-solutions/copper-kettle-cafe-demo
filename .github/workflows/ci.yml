@@ -34,3 +34,11 @@ jobs:
 
       - name: Type-check and build
         run: npm run build
+
+      # Builds the Web3Forms version too (with a dummy key), so switching to
+      # Cloudflare Pages + Web3Forms stays a settings change. See docs/hosting.md.
+      - name: Build with Web3Forms forms
+        run: npm run build
+        env:
+          PUBLIC_FORMS_PROVIDER: web3forms
+          PUBLIC_WEB3FORMS_ACCESS_KEY: ci-test-key

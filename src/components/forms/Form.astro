@@ -1,19 +1,21 @@
 ---
 /**
- * A form wired up for Netlify Forms, with spam protection and progressive
- * enhancement:
- * - Without JavaScript it's a normal form: Netlify stores the submission and
- *   redirects to the success page.
+ * A form that works with either Netlify Forms or Web3Forms (chosen by the
+ * PUBLIC_FORMS_PROVIDER environment variable, see src/lib/forms.ts), with spam
+ * protection and progressive enhancement:
+ * - Without JavaScript it's a normal form: the provider stores or emails the
+ *   submission and redirects to the success page.
  * - With JavaScript (src/scripts/forms.ts) it validates inline, submits in the
  *   background and shows the result without leaving the page.
- * Notification emails are set up in the Netlify dashboard, not in code.
+ * Notification emails are set up in the provider's dashboard, not in code.
  */
 import '@/styles/forms.css';
 
 import { site } from '@/config/site';
+import { getFormsConfig } from '@/lib/forms';
 
 interface Props {
-  /** Unique per site: this is the form's name in the Netlify dashboard. */
+  /** Unique per site: the form's name in the Netlify dashboard. */
   name: string;
   /** Subject line of the notification email. */
   subject: string;
@@ -25,28 +27,62 @@ interface Props {
 }
 
 const { name, subject, label, submitLabel = 'Send', successMessage } = Astro.props;
+const forms = getFormsConfig();
 const honeypotId = `${name}-bot-field`;
+// Absolute URL for Web3Forms' no-JavaScript redirect
+const successUrl = new URL(site.forms.successPath, Astro.site ?? Astro.url).href;
+
+// Attributes that differ by provider. Keep values free of apostrophes:
+// Netlify rewrites the <form> tag and breaks attributes that contain them.
+const providerAttributes =
+  forms.provider === 'netlify'
+    ? {
+        action: site.forms.successPath,
+        'data-netlify': 'true',
+        'netlify-honeypot': 'bot-field',
+      }
+    : { action: forms.endpoint };
 ---
 
 <form
   class="form"
   name={name}
   method="POST"
-  action={site.forms.successPath}
   aria-label={label}
-  data-netlify="true"
-  netlify-honeypot="bot-field"
   data-form
+  data-form-provider={forms.provider}
+  {...providerAttributes}
 >
-  <input type="hidden" name="form-name" value={name} />
   <input type="hidden" name="subject" value={subject} />
-
-  <!-- Honeypot: hidden from people, but spam bots tend to fill it in -->
-  <p class="form__honeypot" aria-hidden="true">
-    <label for={honeypotId}>
-      Leave this empty: <input id={honeypotId} name="bot-field" tabindex="-1" autocomplete="off" />
-    </label>
-  </p>
+  {forms.provider === 'netlify' ? (
+    <>
+      <input type="hidden" name="form-name" value={name} />
+      {/* Honeypot: hidden from people, but spam bots tend to fill it in */}
+      <p class="form__honeypot" aria-hidden="true">
+        <label for={honeypotId}>
+          Leave this empty:{' '}
+          <input id={honeypotId} name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+    </>
+  ) : (
+    <>
+      <input type="hidden" name="access_key" value={forms.accessKey} />
+      <input type="hidden" name="from_name" value={`${site.name} website`} />
+      <input type="hidden" name="form_name" value={name} />
+      {/* Used only without JavaScript; removed by forms.ts for background submissions */}
+      <input type="hidden" name="redirect" value={successUrl} />
+      {/* Web3Forms honeypot: hidden from people, but spam bots tend to tick it */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        class="form__honeypot"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+    </>
+  )}
 
   <slot />
 

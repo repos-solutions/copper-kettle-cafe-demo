@@ -94,21 +94,20 @@ src/
 The build fails with a clear message if content doesn't match its schema (for example, a
 missing price or an unknown dietary code).
 
-## Deployment (Netlify)
+## Deployment
 
-The site deploys automatically from the `main` branch. Build settings and security headers are in
-`netlify.toml`.
+The site deploys automatically from the `main` branch on **Netlify**, using Netlify Forms. It can
+move to **Cloudflare Pages with Web3Forms** without code changes: the forms provider, site address
+and map key are build settings (environment variables), and the security headers in
+`public/_headers` work on both hosts. See [`docs/hosting.md`](docs/hosting.md) for the settings
+and a step-by-step switch-over checklist, and `.env.example` for the variables.
 
-One-off setup in the Netlify dashboard:
+One-off Netlify setup:
 
 1. **Forms → Enable form detection**, then redeploy.
-2. **Forms → Submission notifications**: add an email notification for the `contact` and
-   `booking` forms.
-3. Optional: set `PUBLIC_GOOGLE_MAPS_EMBED_KEY` (Site configuration → Environment variables) to
-   use Google's official Maps Embed API.
-
-If the site's address changes (for example, a custom domain), update `site` in
-`astro.config.mjs`.
+2. **Forms → Submission notifications**: add an email notification for **Any form**.
+3. Optional: set `PUBLIC_GOOGLE_MAPS_EMBED_KEY` (Project configuration → Environment variables)
+   to use Google's official Maps Embed API.
 
 ## Reusing for another business
 

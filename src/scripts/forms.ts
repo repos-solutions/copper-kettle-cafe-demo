@@ -2,15 +2,18 @@
  * Progressive enhancement for forms marked with [data-form]:
  * - friendly inline error messages (instead of the browser's pop-ups)
  * - focus moves to the first problem on submit
- * - background submission to Netlify, with a success or error message
+ * - background submission to Netlify Forms or Web3Forms (whichever the form was
+ *   built for: see data-form-provider and src/lib/forms.ts), with a success or
+ *   error message
  *
- * In `npm run dev` there's no Netlify to receive the form, so submissions are
+ * In `npm run dev` there's no provider to receive the form, so submissions are
  * simulated and logged to the browser console instead.
  */
 
 type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-const FIELD_SELECTOR = 'input:not([type=hidden]):not([name=bot-field]), select, textarea';
+const FIELD_SELECTOR =
+  'input:not([type=hidden]):not([name=bot-field]):not([name=botcheck]), select, textarea';
 
 function errorMessage(field: FieldElement): string {
   const name = field.dataset['errorName'] ?? 'this field';
@@ -55,6 +58,41 @@ function toBody(form: HTMLFormElement): string {
     if (typeof value === 'string') params.append(key, value);
   }
   return params.toString();
+}
+
+/** Netlify Forms: URL-encoded POST to the page's own site. */
+async function submitToNetlify(form: HTMLFormElement): Promise<void> {
+  const response = await fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: toBody(form),
+  });
+  if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+}
+
+/** Web3Forms: JSON POST to their API, which replies with { success: true } when it works. */
+async function submitToWeb3Forms(form: HTMLFormElement): Promise<void> {
+  const data: Record<string, string> = {};
+  for (const [key, value] of new FormData(form)) {
+    if (typeof value === 'string') data[key] = value;
+  }
+  delete data['redirect']; // only for submissions without JavaScript
+
+  const response = await fetch(form.action, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const result: unknown = await response.json().catch(() => null);
+  const succeeded =
+    typeof result === 'object' && result !== null && 'success' in result && result.success === true;
+  if (!response.ok || !succeeded) throw new Error(`Form submission failed: ${response.status}`);
+}
+
+function sendForm(form: HTMLFormElement): Promise<void> {
+  return form.dataset['formProvider'] === 'web3forms'
+    ? submitToWeb3Forms(form)
+    : submitToNetlify(form);
 }
 
 export function enhanceForm(form: HTMLFormElement): void {
@@ -105,12 +143,7 @@ export function enhanceForm(form: HTMLFormElement): void {
         );
         await new Promise((resolve) => setTimeout(resolve, 600));
       } else {
-        const response = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: toBody(form),
-        });
-        if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+        await sendForm(form);
       }
 
       form.reset();
