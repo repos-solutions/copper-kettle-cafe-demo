@@ -116,10 +116,8 @@ export function enhanceForm(form: HTMLFormElement): void {
       form.reset();
       for (const field of fields) field.removeAttribute('aria-invalid');
       form.dispatchEvent(new Event('form:reset'));
-      setStatus(
-        'success',
-        form.dataset['successMessage'] ?? 'Thank you. Your message has been sent.',
-      );
+      const successText = form.querySelector('[data-form-success-text]')?.textContent?.trim();
+      setStatus('success', successText || 'Thank you. Your message has been sent.');
     } catch (error) {
       console.error(error);
       setStatus(

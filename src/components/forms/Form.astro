@@ -37,7 +37,6 @@ const honeypotId = `${name}-bot-field`;
   data-netlify="true"
   netlify-honeypot="bot-field"
   data-form
-  data-success-message={successMessage}
 >
   <input type="hidden" name="form-name" value={name} />
   <input type="hidden" name="subject" value={subject} />
@@ -58,6 +57,14 @@ const honeypotId = `${name}-bot-field`;
     <slot name="footer" />
   </div>
 
+  <!--
+    The success text lives here rather than in a <form> attribute: Netlify rewrites
+    the <form> tag when it processes forms and breaks attributes containing
+    apostrophes (e.g. "We'll"). Keep <form> attributes free of apostrophes.
+  -->
+  <p hidden data-form-success-text>
+    {successMessage}
+  </p>
   <p class="form__status" role="status" tabindex="-1" data-form-status></p>
 </form>
 
