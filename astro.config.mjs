@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   // Final URL of the live site. Used for canonical links and the sitemap.
   // Update this once the Netlify site (or a custom domain) is set up.
-  site: 'https://copper-kettle-cafe-demo.netlify.app',
+  site: 'https://copper-kettle-cafe-demo-9hjc.netlify.app',
 
   // Prerender every page to plain HTML at build time (this is Astro's default,
   // stated here so the intent is explicit).
