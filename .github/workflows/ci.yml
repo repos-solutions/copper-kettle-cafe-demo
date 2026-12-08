@@ -7,6 +7,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Adds a "Run workflow" button on GitHub (or: gh workflow run CI),
+  # so the check can be re-run without pushing a commit.
+  workflow_dispatch:
 
 permissions:
   contents: read
