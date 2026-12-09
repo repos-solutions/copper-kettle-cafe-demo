@@ -53,6 +53,8 @@ const { location, title } = Astro.props;
 
 <style>
   .map {
+    /* An explicit width stops the minimum height from widening the map on small screens */
+    width: 100%;
     overflow: hidden;
     aspect-ratio: 16 / 10;
     min-height: 18rem;
